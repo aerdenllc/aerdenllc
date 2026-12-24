@@ -41,6 +41,8 @@ aside{background:var(--door);color:#fff}
 .side p{color:#e4ddd3}
 .side ol{display:grid;gap:14px;border-top:1px solid #4a443d;padding-top:24px;color:#e4ddd3}
 .side b{color:#fff}
+.me{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 38%}
+@media(max-height:1000px){.side h1{margin-top:12px}.side{gap:20px}}
 form,.done{padding:clamp(36px,6vw,96px) clamp(20px,6vw,104px);max-width:860px}
 form{display:grid;gap:44px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:22px}
@@ -65,7 +67,7 @@ footer{background:#1b1714;color:#cfc6ba;font-size:15px;padding-block:48px}
 footer .in{display:grid;grid-template-columns:1fr 1.8fr;gap:32px 64px}
 footer nav{display:flex;flex-direction:column;align-items:flex-start;margin-top:14px;color:#fff}
 footer nav a{padding-block:10px;text-decoration:none}footer p+p{margin-top:12px}
-@media(max-width:860px){.page,footer .in{grid-template-columns:minmax(0,1fr)}.side{position:static;padding-bottom:40px}.side h1{margin-top:12px}}
+@media(max-width:860px){.page,footer .in{grid-template-columns:minmax(0,1fr)}.side{position:static;padding-bottom:40px}.me{display:none}.side h1{margin-top:12px}}
 @media(max-width:560px){.row,.picks{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -77,6 +79,7 @@ footer nav a{padding-block:10px;text-decoration:none}footer p+p{margin-top:12px}
   <h1>Tell me what's on your mind.</h1>
   <p>It takes about three minutes. There's no charge, and sending it doesn't commit you to anything.</p>
   <ol><li><b>I read it myself.</b> You'll hear from me by email within 48 hours on business days.</li><li><b>We work out the fit.</b> We'll talk about which service makes sense, if any.</li><li><b>Then we set a time.</b> You only pay once we've agreed to work together.</li></ol>
+  <img class="me" src="img/mallory-standing-800.jpg" srcset="img/mallory-standing-800.jpg 800w,img/mallory-standing-1400.jpg 1400w" sizes="(max-width:860px) 90vw,34vw" alt="Mallory Warren smiling with hands on hips, in a dark linen blazer and white shirt">
 </div></aside>
 <main>
 <form id="intake" action="https://formspree.io/f/mbdanjee" method="POST">
