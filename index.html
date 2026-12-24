@@ -1,655 +1,206 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aerden LLC | Advice-Only Financial Planning</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aerden LLC | Advice-Only Financial Planning</title>
+<meta name="claude:search" content="Home page for Aerden LLC, an advice-only financial planning firm. Visitors compare a one-time strategy session with a full financial plan, read about the planner and the refund terms, and book. Dark opening screen with a large portrait, then white and stone sections.">
+<meta name="description" content="Advice-only financial planning with Mallory Warren, CFP®. Book a one-time Strategy Session or a Full Financial Plan for a flat fee.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--door:#0b0d0c;--jacket:#3a2f26;--wall:#d9cfc0;--shirt:#dce8f5;--ink:#211c17;--soft:#5d5349;--line:#d8d0c5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,.price{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;font-variation-settings:'opsz' 26}
+h1{font-size:clamp(42px,5.6vw,76px);letter-spacing:-.015em}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.01em}
+h3{font-size:clamp(25px,2.4vw,32px)}
+p{margin:0;max-width:64ch}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid #6f9fd0;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(64px,8vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;transition:background .2s}
+.btn:hover{background:var(--jacket)}
+.btn.pale{background:var(--shirt);color:var(--ink)}.btn.pale:hover{background:#fff}
 
-<!-- Favicons -->
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="/aerdenllcfavicon.png">
+.hero{position:relative;background:var(--door);color:#fff;overflow:hidden}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;text-decoration:none}
+.brand img{width:30px;height:auto;filter:brightness(0) invert(1)}
+nav{display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline}
+.lead{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:26px;min-height:min(74vh,720px);max-width:50%;padding-block:40px 90px}
+.lead p{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#e4ddd3;max-width:34ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.lead small{font-size:15px;color:#bfb5a8}
+.shot{position:absolute;inset:0 0 0 46%}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--door),transparent 22%),linear-gradient(180deg,rgb(11 13 12/.78),transparent 24%)}
 
+.top{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.top p{color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.svc{display:flex;flex-direction:column;gap:22px;padding:clamp(28px,4vw,56px);background:var(--wall)}
+.svc+.svc{background:var(--jacket);color:#fff}
+.price{font-size:clamp(58px,7vw,96px);line-height:1}
+.svc li{padding-block:11px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.svc .btn{margin-top:auto;align-self:start}
+.svc small{font-size:15px;line-height:1.5}
 
-  <meta name="description" content="Aerden LLC provides advice-only financial planning services. Choose from a one-time Strategy Session, comprehensive Full Financial Plan, or Ongoing Planning support.">
+.terms{background:var(--shirt)}
+.terms .in{display:grid;grid-template-columns:1fr 1.5fr;gap:32px 64px}
+.terms dl{margin:0;display:grid;gap:20px}
+.terms dt{font-weight:600}.terms dd{margin:2px 0 0;max-width:62ch}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--ink)}
+.steps li{padding-top:20px;position:relative}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.steps b{display:block;font-size:19px;margin-bottom:6px}.steps p{color:var(--soft);font-size:16px}
 
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      color: #1f2328;
-      background: #faf9f7;
-    }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-    .site-header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #eee; z-index: 50; }
-    .header-wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo-circle { width: 36px; height: 36px; border-radius: 999px; background: #e8efe8; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #1f2328; }
-    .brand-name { font-weight: 700; }
-    .brand-sub { font-size: 12px; color: #687076; }
-    .nav { display: flex; gap: 18px; align-items: center; }
-    .nav a { color: #1f2328; text-decoration: none; font-weight: 500; }
-    .nav .btn { margin-left: 8px; }
+.about{background:var(--wall)}
+.about .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.about .pic{height:100%;min-height:420px}.about .pic img{width:100%;height:100%;object-fit:cover;object-position:48% 50%}
+.about .txt{display:grid;gap:18px}
+.topics{columns:2;column-gap:64px;font:500 clamp(24px,2.7vw,36px)/1.2 "Bodoni Moda",Didot,Georgia,serif;font-variation-settings:'opsz' 22}
+.topics li{break-inside:avoid;padding-block:16px;border-bottom:1px solid var(--line)}
 
-    .hero { padding: 72px 0; background: radial-gradient(80% 60% at 50% 0%, #f1f5f1 0%, #faf9f7 60%); }
-    .hero-wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-    .hero-text { flex: 1; max-width: 580px; }
-    .hero h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; }
-    .hero p { font-size: 18px; color: #3b3f44; margin: 0 0 20px; }
-    .hero-image { flex: 1; max-width: 380px; }
-    .hero-image img { width: 100%; height: auto; border-radius: 18px; object-fit: cover; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .trust-row { display: flex; gap: 16px; margin-top: 14px; color: #687076; font-size: 14px; flex-wrap: wrap; }
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:32px 64px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:18px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--soft)}
 
-    .section { padding: 56px 0; }
-    .section.alt { background: #fff; }
+.end{background:var(--jacket);color:#fff}
+.end .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+footer{background:var(--door);color:#cfc6ba;font-size:15px;padding-block:48px}
+footer .in{display:grid;grid-template-columns:1fr 1.8fr;gap:32px 64px}
+footer nav{flex-direction:column;align-items:flex-start;gap:0;color:#fff;margin-top:14px}
+footer p+p{margin-top:12px}
 
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
-    .pricing-card { background: #fff; border: 2px solid #eee; border-radius: 16px; padding: 28px 24px; position: relative; display: flex; flex-direction: column; }
-    .pricing-card.featured { border-color: #1f2328; box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: scale(1.02); }
-    .pricing-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #1f2328; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
-    .pricing-header { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
-    .pricing-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
-    .pricing-price { font-size: 36px; font-weight: 800; margin: 8px 0; }
-    .pricing-term { font-size: 14px; color: #687076; }
-    .pricing-subtitle { font-size: 14px; color: #3b3f44; margin: 12px 0 0; font-weight: 500; }
-    .pricing-features { list-style: none; padding: 0; margin: 0 0 24px; flex: 1; }
-    .pricing-features li { padding: 10px 0; font-size: 14px; line-height: 1.5; border-bottom: 1px solid #f5f5f5; }
-    .pricing-features li:last-child { border-bottom: none; }
-    .pricing-disclaimer { font-size: 12px; color: #687076; line-height: 1.4; margin-top: 16px; padding-top: 16px; border-top: 1px solid #f5f5f5; }
-
-    .btn { display: inline-block; padding: 12px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; border: 1px solid #1f2328; transition: all 0.2s; }
-    .btn-primary { background: #1f2328; color: #fff; }
-    .btn-primary:hover { background: #2d3540; }
-    .btn-outline { background: #fff; color: #1f2328; }
-    .btn-outline:hover { background: #f5f5f5; }
-    .btn.full { display: block; text-align: center; }
-
-    .fineprint { font-size: 12px; color: #687076; }
-
-    .about-wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: start; }
-    .about-text h2 { margin-top: 0; }
-    .about-text p { margin-bottom: 14px; color: #3b3f44; line-height: 1.7; }
-    .about-side { display: flex; flex-direction: column; gap: 16px; }
-    .about-image img { width: 100%; height: auto; border-radius: 16px; object-fit: cover; }
-    .about-card { background: #1f2328; color: #fff; border-radius: 16px; padding: 24px; text-align: center; }
-    .about-stamp { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; opacity: .9; }
-    .about-price { font-size: 44px; font-weight: 800; margin: 6px 0; }
-    .about-caption { opacity: .9; margin-bottom: 16px; }
-
-    .grid.two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .faq details { border: 1px solid #eee; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; background: #fff; }
-    .faq summary { cursor: pointer; font-weight: 600; }
-
-    .site-footer { border-top: 1px solid #eee; background: #fff; padding: 32px 0; margin-top: 40px; }
-    .footer-wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; align-items: start; }
-    .footer-brand { font-weight: 700; margin-bottom: 8px; }
-    .footer-col.small { font-size: 12px; color: #687076; }
-    .links { display: flex; flex-direction: column; gap: 8px; }
-
-    .section-intro { max-width: 680px; margin: 8px auto 28px; text-align: center; color: #3b3f44; }
-
-    .help-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 32px; }
-    .help-item { text-align: center; font-size: 14px; color: #1f2328; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .help-icon { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #1f2328; display: flex; align-items: center; justify-content: center; }
-    .help-icon svg { width: 28px; height: 28px; stroke: #1f2328; stroke-width: 1.6; }
-
-    .about-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .gallery-item img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; }
-
-    .decision-helper { background: #f9f9f8; border: 1px solid #e8e6e0; border-radius: 16px; padding: 32px; margin-top: 48px; }
-    .decision-helper h3 { margin: 0 0 20px; text-align: center; }
-    .decision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .decision-item { background: #fff; border-radius: 12px; padding: 20px; }
-    .decision-item h4 { margin: 0 0 12px; font-size: 16px; }
-    .decision-item p { font-size: 14px; color: #3b3f44; line-height: 1.6; margin: 0; }
-
-    @media (max-width: 900px) {
-      .pricing-grid { grid-template-columns: 1fr; }
-      .pricing-card.featured { transform: scale(1); }
-      .about-wrap { grid-template-columns: 1fr; }
-      .footer-wrap { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 32px; }
-      .hero-wrap { flex-direction: column; }
-      .hero-image { max-width: 100%; }
-      .help-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-      .about-gallery { grid-template-columns: 1fr; }
-      .gallery-item img { height: 220px; }
-      .decision-grid { grid-template-columns: 1fr; }
-    }
-
-    .creds-list { margin: 8px 0 0; padding-left: 20px; }
-    .cfp-sublist { margin-top: 6px; padding-left: 18px; font-size: 14.5px; line-height: 1.5; }
-    .grid.two { align-items: start; }
-    .logo-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 2rem; background: transparent !important; }
-
-    .hero-logo { width: 200px; height: auto; opacity: 1; }
-    .brand-logo { width: 40px; height: 40px; display: block; }
-
-    .header-wrap { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo { width: 40px; height: 40px; }
-    .header-nav { display: flex; align-items: center; gap: 28px; }
-    .header-nav a { font-size: 18px; color: #111; text-decoration: none; }
-    .header-nav .book-btn { background: #1e1f21; color: white; padding: 10px 22px; border-radius: 12px; }
-
-    section { scroll-margin-top: 80px; }
-    #services { scroll-margin-top: 90px; }
-
-    .site-footer { border-top: 1px solid #e0e0e0; padding: 32px 40px 24px; font-size: 14px; color: #404040; background-color: #ffffff; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
-    .footer-left { display: flex; align-items: center; gap: 12px; min-width: 220px; }
-    .footer-logo { width: 32px; height: 32px; border-radius: 8px; }
-    .footer-name { font-weight: 600; margin: 0 0 4px; }
-    .footer-copy { margin: 0; color: #666666; }
-    .footer-center { min-width: 260px; max-width: 340px; }
-    .footer-center h4, .footer-right h4 { margin: 0 0 10px; font-weight: 600; letter-spacing: 0.4px; }
-    .footer-center form { display: flex; flex-direction: column; gap: 8px; }
-    .footer-center .form-row input, .footer-center .form-row textarea {
-      width: 100%; padding: 8px 10px; border-radius: 4px; border: 1px solid #cccccc; font-size: 14px; font-family: inherit;
-    }
-    .footer-center .form-row textarea { resize: vertical; }
-    .footer-btn { margin-top: 4px; padding: 8px 14px; border-radius: 4px; border: none; cursor: pointer; font-size: 14px; font-family: inherit; background-color: #2b4b8c; color: #ffffff; }
-    .footer-btn:hover { opacity: 0.9; }
-    .footer-right { min-width: 200px; }
-    .footer-right a { display: block; margin: 3px 0; text-decoration: none; color: #2b4b8c; }
-    .footer-right a:hover { text-decoration: underline; }
-    .footer-bottom { margin-top: 24px; font-size: 12px; color: #777777; }
-    .footer-bottom p { margin: 2px 0; }
-    @media (max-width: 800px) { .footer-inner { flex-direction: column; gap: 24px; } }
-    .contact-link { color: #2b4b8c; text-decoration: none; font-size: 16px; }
-    .contact-link:hover { text-decoration: underline; }
-
-    .menu-toggle { display: none; background: transparent; border: 0; padding: 8px; cursor: pointer; }
-    .menu-toggle span { display: block; width: 24px; height: 2px; background: #111; margin: 4px 0; }
-    .mobile-drawer {
-      display: none;
-      position: absolute;
-      left: 0; right: 0;
-      top: 64px;
-      background: #fff;
-      border-bottom: 1px solid #eee;
-      padding: 12px 20px;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .mobile-drawer a { color: #111; text-decoration: none; font-size: 16px; }
-    .mobile-drawer .book-btn { background: #1e1f21; color: #fff; padding: 10px 14px; border-radius: 12px; display: inline-block; }
-    .site-header .container { position: relative; }
-    @media (max-width: 768px) {
-      .brand-text { display: none; }
-      .header-nav { display: none; }
-      .menu-toggle { display: inline-block; }
-    }
-    .mobile-drawer.open { display: flex; }
-
-    @media (max-width: 768px) {
-      #services, #about, #faq { scroll-margin-top: 110px; }
-    }
-     .pricing-grid.two-up{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:28px;
-    align-items:stretch;
-    max-width:1100px;
-    margin:0 auto;
-  }
-  .pricing-grid.two-up .pricing-card{
-    height:100%;
-  }
-  .pricing-grid.two-up .pricing-card.featured{
-    transform:translateY(-6px);
-  }
-  @media (max-width: 900px){
-    .pricing-grid.two-up{
-      grid-template-columns:1fr;
-      gap:18px;
-    }
-    .pricing-grid.two-up .pricing-card.featured{
-      transform:none;
-    }
-  }
-   .decision-grid.two-up{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:28px;
-    max-width:900px;
-    margin:0 auto;
-  }
-  @media (max-width: 900px){
-    .decision-grid.two-up{
-      grid-template-columns:1fr;
-      gap:18px;
-    }
-  }
-  </style>
+@media(max-width:860px){
+ header nav a:not(.btn){display:none}
+ header .btn{min-height:46px;padding:8px 20px}
+ .lead{max-width:none;min-height:0;padding-block:28px 36px}
+ .shot{position:relative;inset:auto;height:112vw;max-height:720px}
+ .shot img{object-position:50% 62%}
+ .shot::after{background:linear-gradient(180deg,var(--door),transparent 16%)}
+ .top,.two,.terms .in,.about .in,.faq,footer .in{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--ink);gap:28px}
+ .steps li{padding:0 0 0 24px}.steps li::before{top:8px;left:-6px}
+ .about .pic{min-height:0;height:72vw}
+}
+@media(max-width:560px){.topics{columns:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-wrap">
-
-    <div class="brand">
-      <img src="static/aerdenllcfavicon.png" alt="Aerden logo" class="brand-logo">
-      <div class="brand-text">
-        <div class="brand-name">Aerden LLC</div>
-        <div class="brand-tagline">Simple financial advice, built around you.</div>
-      </div>
-    </div>
-
-    <nav class="header-nav">
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://calendly.com/aerdenllc/60min" target="_blank" class="book-btn">Book Now</a>
-    </nav>
-
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
-
-  </div>
-
-  <nav id="mobile-menu" class="mobile-drawer">
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
-    <a href="https://calendly.com/aerdenllc/60min" target="_blank" class="book-btn">Book Now</a>
-  </nav>
-</header>
-
-<script>
-  const btn = document.querySelector('.menu-toggle');
-  const drawer = document.getElementById('mobile-menu');
-
-  btn.addEventListener('click', () => {
-    const isOpen = drawer.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && drawer.classList.contains('open')) {
-      drawer.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  document.querySelectorAll('#mobile-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-      drawer.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-</script>
-
-
-  <main>
-    <section class="hero">
-      <div class="container hero-wrap">
-        <div class="hero-text">
-            <div class="logo-wrapper">
-  <img src="static/aerdenllctransparent.png" alt="Aerden Planning Logo" class="hero-logo">
-</div>
-<h1>
-  Financial clarity,<br>
-  on your terms.
-</h1>
-
-          <p>Whether you need targeted guidance on a specific question or comprehensive planning support, I provide straightforward advice-only financial planning designed around your needs and goals.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#services">View Services</a>
-            <a class="btn btn-outline" href="#about">About Me</a>
-          </div>
-          <div class="trust-row">
-            <span>CFP® Professional • Fiduciary Standard • Two Service Options • Starting at $225</span>
-          </div>
-        </div>
-        <div class="hero-image">
-          <img src="static/mallory-hero.jpg" alt="Mallory Warren CFP in a professional setting">
-        </div>
-      </div>
-    </section>
-
- <section id="services" class="section">
-  <div class="container">
-    <h2 style="text-align: center; margin-bottom: 8px;">Planning Services</h2>
-    <p class="section-intro">
-      Choose the level of support that fits your current needs. All services are advice-only. I don't manage investments, place trades, or take custody of your accounts.
-    </p>
-
-    <div class="pricing-grid two-up">
-
-  <!-- Strategy Session -->
-  <div class="pricing-card">
-    <div class="pricing-header">
-      <div class="pricing-title">Strategy Session</div>
-      <div class="pricing-price">$225</div>
-      <div class="pricing-term">One-time</div>
-      <div class="pricing-subtitle">Perfect for specific questions or a second opinion</div>
-    </div>
-    <ul class="pricing-features">
-      <li>Single 60-minute planning meeting via Zoom or phone</li>
-      <li>Pre-session questionnaire to focus our time</li>
-      <li>Targeted guidance on 1-2 specific financial topics</li>
-      <li>Written summary with key takeaways and next steps</li>
-      <li>No comprehensive analysis or document review</li>
-    </ul>
-    <a class="btn btn-primary full" href="https://calendly.com/aerdenllc/60min" target="_blank" rel="noopener">Book Now</a>
-    <div class="pricing-disclaimer">
-      Paid at booking. You may reschedule up to two times. After two reschedules the fee is non-refundable.
+<div class="hero">
+  <div class="in">
+    <header>
+      <a class="brand" href="#top" id="top"><img src="img/mark.png" alt="">Aerden LLC</a>
+      <nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a class="btn pale" href="https://calendly.com/aerdenllc/60min">Book a session</a></nav>
+    </header>
+    <div class="lead">
+      <h1>Financial clarity, on your terms.</h1>
+      <p>Advice-only planning with Mallory Warren, CFP®. Flat fees, and your accounts stay in your hands.</p>
+      <div class="acts"><a class="btn pale" href="https://calendly.com/aerdenllc/60min">Book a session, $225</a><a href="#services">Compare services</a></div>
+      <small>CFP® professional and fiduciary</small>
     </div>
   </div>
-
-  <!-- Full Financial Plan (Featured) -->
-  <div class="pricing-card featured">
-    <div class="pricing-badge">Most Comprehensive</div>
-    <div class="pricing-header">
-      <div class="pricing-title">Full Financial Plan</div>
-      <div class="pricing-price">$2,500</div>
-      <div class="pricing-term">One-time</div>
-      <div class="pricing-subtitle">Complete roadmap for your financial future</div>
-    </div>
-    <ul class="pricing-features">
-      <li>In-depth intake process and document review</li>
-      <li>Analysis across multiple planning areas (retirement, investing, cash flow, risk management)</li>
-      <li>Typically includes an intake session, discovery and goal setting session, plan presentation and implementation guidance</li>
-      <li>Written financial plan with prioritized recommendations</li>
-      <li>Multiple planning meetings over a defined period</li>
-      <li>Implementation guidance and coordination (no execution or monitoring)</li>
-    </ul>
-    <a class="btn btn-primary full" href="/contact.html">Get Started</a>
-    <div class="pricing-disclaimer">
-      Paid in advance. If terminated before delivery, unearned fees refunded (work billed at $225/hour).
-    </div>
-  </div>
-
+  <div class="shot"><img src="img/mallory-valencia-1500.jpg" srcset="img/mallory-valencia-800.jpg 800w,img/mallory-valencia-1500.jpg 1500w" sizes="(max-width:860px) 100vw,54vw" alt="Mallory Warren smiling, in a dark linen blazer and white shirt"></div>
 </div>
 
-<!-- Decision Helper -->
-<div class="decision-helper">
-  <h3>Which service is right for me?</h3>
-  <div class="decision-grid two-up">
-    <div class="decision-item">
-      <h4>Choose a Strategy Session if:</h4>
-      <p>
-        You have 1–2 specific questions (for example, how to better organize your finances,
-        where to start with investing, or how to think through a decision) and want focused,
-        practical guidance without committing to a full financial plan.
-      </p>
-    </div>
-
-    <div class="decision-item">
-      <h4>Choose a Full Financial Plan if:</h4>
-      <p>
-        You want a comprehensive view of your entire financial picture, including retirement,
-        investing, cash flow, and risk considerations, with a written roadmap and clear next
-        steps tailored to your goals.
-      </p>
-    </div>
+<main>
+<section class="band" id="services"><div class="in">
+  <div class="top"><h2>Two ways to work together</h2><p>Both are advice-only. I don't manage investments, place trades or take custody of your accounts.</p></div>
+  <div class="two">
+    <article class="svc">
+      <h3>Strategy Session</h3>
+      <div class="price">$225</div>
+      <p>For one or two specific questions, or a second opinion on a decision.</p>
+      <ul><li>One 60-minute meeting by video or phone</li><li>A short questionnaire beforehand, so we use the hour well</li><li>Guidance on one or two topics you choose</li><li>A written summary with prioritized next steps</li></ul>
+      <small>Paid at booking. Doesn't include comprehensive analysis or ongoing advice.</small>
+      <a class="btn" href="https://calendly.com/aerdenllc/60min">Book a session</a>
+    </article>
+    <article class="svc">
+      <h3>Full Financial Plan</h3>
+      <div class="price">$2,500</div>
+      <p>For a complete view of your finances and a written roadmap to follow.</p>
+      <ul><li>In-depth intake and document review</li><li>Retirement, investing, cash flow and risk management</li><li>Several planning meetings over a set period</li><li>A written plan with prioritized recommendations</li><li>Guidance as you put it into action yourself</li></ul>
+      <small>Paid in advance. Delivered within six months, and typically within 90 days.</small>
+      <a class="btn pale" href="contact.html">Get in touch</a>
+    </article>
   </div>
-</div>
-</section>
+</div></section>
 
-    <section id="help" class="section alt">
-      <div class="container">
-        <h2>How I can help</h2>
-        <p class="section-intro">
-          Whether you choose a Strategy Session, or a Full Financial Plan, I can provide guidance across all of these areas based on what matters most to you.
-        </p>
+<section class="band terms" id="refunds"><div class="in">
+  <h2>Changing or canceling</h2>
+  <dl>
+    <div><dt>Rescheduling a Strategy Session</dt><dd>Free with at least 24 hours' notice.</dd></div>
+    <div><dt>Canceling or missing a Strategy Session</dt><dd>You get a full refund if no work has been done yet. If I've already prepared or researched for you, I keep only the fee earned for that work, at $225 per hour, and refund the rest.</dd></div>
+    <div><dt>If I cancel</dt><dd>You choose a full refund or a new time at no extra cost.</dd></div>
+    <div><dt>Ending a Full Financial Plan early</dt><dd>Any unearned part of the fee is refunded. I may keep a portion for work already performed and administrative costs incurred, at $225 per hour. If I can't deliver within six months, I refund the advance fee.</dd></div>
+    <div><dt>How refunds are paid</dt><dd>To your original payment method. Strategy Session refunds are issued within 14 business days.</dd></div>
+  </dl>
+</div></section>
 
-        <div class="help-grid">
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M3 17h18M6 21h12M4 13l8-8 8 8" />
-              </svg>
-            </div>
-            <div>Retirement planning</div>
-          </div>
+<section class="band"><div class="in">
+  <div class="top"><h2>How a Strategy Session works</h2></div>
+  <ol class="steps">
+    <li><b>Pick a time</b><p>Choose a slot and pay when you book.</p></li>
+    <li><b>Tell me about you</b><p>Fill in the intake form. It takes 5 to 10 minutes.</p></li>
+    <li><b>We talk it through</b><p>Sixty minutes on the questions that matter most to you.</p></li>
+    <li><b>Get it in writing</b><p>I send a summary with your key takeaways and next steps.</p></li>
+  </ol>
+</div></section>
 
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 12L12 3M12 12L19 12"/>
-              </svg>
-            </div>
-            <div>Portfolio review</div>
-          </div>
-
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M3 10l9-7 9 7v8a3 3 0 0 1 -3 3H6a3 3 0 0 1 -3 -3z"/>
-                <path d="M9 21V12h6v9"/>
-              </svg>
-            </div>
-            <div>Life and money decisions</div>
-          </div>
-
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 12h16"/>
-                <path d="M12 4l8 8-8 8"/>
-              </svg>
-            </div>
-            <div>401(k) and rollovers</div>
-          </div>
-
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 4h16v16H4z" />
-                <path d="M8 8h8v8H8z" />
-              </svg>
-            </div>
-            <div>Debt Payoff and Cashflow</div>
-          </div>
-
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M3 17l6-6 4 4 8-8" />
-              </svg>
-            </div>
-            <div>Getting started investing</div>
-          </div>
-
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="6" r="3"/>
-                <path d="M4 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/>
-              </svg>
-            </div>
-            <div>Investing for kids</div>
-          </div>
-
-          <div class="help-item">
-            <div class="help-icon">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 5v14M5 12h14"/>
-              </svg>
-            </div>
-            <div>Other questions</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-   <section id="about" class="section alt">
-  <div class="container about-wrap">
-    
-    <div class="about-text">
-      <h2>About</h2>
-
-      <p> Hi, I'm Mallory Warren, CFP®. I help people understand their money and feel confident managing it. I've spent the last decade working with investors at every stage of their financial journey.</p>
-
-      <p>I spent four years at Vanguard helping individuals and small business owners understand their money and make thoughtful plans for retirement and other goals. I also worked with financial advisors, helping them create simpler, lower-cost investment strategies for their clients.</p>
-
-      <p>After that, I spent four and a half years at Fidelity Investments working with high-net-worth individuals and families. I focused on helping people make confident financial decisions, understand their long-term plans, and organize things like investing, taxes, income and legacy planning. My advisory practice supported ongoing relationships of $600 million in client assets.</p>
-
-      <p>Today, I bring that experience into a warm, education-forward, advice-only practice designed to keep things clear, simple, and centered on what matters most to you.</p>
-
-      <h4>Credentials</h4>
-      <ul class="creds-list">
-        <li>BSBA in Marketing, Western Carolina University</li>
-        <li>CFP® certification (CERTIFIED FINANCIAL PLANNER®)
-          <ul class="cfp-sublist">
-            <li>Completion of CFP Board-approved coursework</li>
-            <li>Passing the comprehensive CFP® certification exam</li>
-            <li>Meeting the required financial planning experience standards</li>
-            <li>Commitment to ongoing continuing education and ethical practice</li>
-          </ul>
-        </li>
-      </ul>
-
-    </div>
-
-    <div class="about-side">
-      <div class="about-image">
-        <img src="static/mallory-headshot.jpg" alt="Headshot of Mallory Warren CFP">
-      </div>
-
-      <div class="about-card">
-        <div class="about-stamp">Starting at</div>
-        <div class="about-price">$225</div>
-        <div class="about-caption">Two service options available</div>
-        <a class="btn btn-primary full" href="#services">View Services</a>
-      </div>
-    </div>
-
+<section class="band about" id="about"><div class="in">
+  <div class="pic"><img src="img/mallory-office.jpg" loading="lazy" alt="Mallory Warren seated in a bright office"></div>
+  <div class="txt">
+    <h2>Hi, I'm Mallory</h2>
+    <p>I help people understand their money and feel confident managing it. I've worked with investors since 2017.</p>
+    <p>At Vanguard I helped individuals and small business owners plan for retirement, and worked with financial advisors on simpler, lower-cost strategies for their clients.</p>
+    <p>At Fidelity Investments, from 2021 to 2025, I worked with high-net-worth individuals and families on long-term plans, investing, taxes, income and legacy. My advisory practice supported ongoing relationships of $600 million in client assets.</p>
+    <p>Today I bring that experience to a warm, education-forward practice that keeps things clear and centered on what matters to you.</p>
+    <p><b>CERTIFIED FINANCIAL PLANNER®</b><br>BSBA in Marketing, Western Carolina University</p>
   </div>
-</section>
+</div></section>
 
+<section class="band"><div class="in">
+  <div class="top"><h2>What we can talk about</h2></div>
+  <ul class="topics"><li>Retirement planning</li><li>Portfolio review</li><li>401(k)s and rollovers</li><li>Getting started investing</li><li>Debt payoff and cash flow</li><li>Investing for kids</li><li>Life and money decisions</li><li>Something else on your mind</li></ul>
+</div></section>
 
-  
- 
-
-    <section class="section">
-  <div class="container about-gallery">
-    
-    <!-- LEFT PHOTO -->
-    <div class="gallery-item">
-      <img src="static/mallory-office-1.jpg" alt="Mallory in a modern office space" />
-    </div>
-
-    <!-- MIDDLE TEXT BOX -->
-    <div class="gallery-item gallery-text-box">
-      <h3>Here to make planning feel simple</h3>
-      <p>
-        My goal is to give you clarity and confidence so you can move forward 
-        feeling calm, organized, and in control of your money.
-      </p>
-    </div>
-
-    <!-- RIGHT PHOTO -->
-    <div class="gallery-item">
-      <img src="static/mallory-office-2.jpg" alt="Mallory in a light filled office environment" />
-    </div>
-
+<section class="band" id="faq" style="padding-top:0"><div class="in faq">
+  <h2>Common questions</h2>
+  <div>
+    <details open><summary>Do you manage investments?</summary><p>No. You keep full control and carry out your own decisions with the provider you choose. I don't place trades, take custody or monitor accounts.</p></details>
+    <details><summary>How are you paid?</summary><p>Only by clients, through flat fees. I don't charge a percentage of your assets, sell products or receive commissions.</p></details>
+    <details><summary>Can I move from a Strategy Session to a Full Financial Plan?</summary><p>Yes. The $225 session fee is separate and doesn't count toward the plan fee.</p></details>
+    <details><summary>What does the Full Financial Plan cover?</summary><p>An in-depth intake, a review of your documents, analysis across retirement, investing, cash flow and risk management, a written plan with prioritized recommendations, and several planning meetings.</p></details>
+    <details><summary>Is there a minimum to work with you?</summary><p>No. There's no minimum account size or net worth.</p></details>
   </div>
-</section>
+</div></section>
 
-    <section id="faq" class="section">
-      <div class="container">
-        <h2>FAQ</h2>
-        <div class="faq">
-          
-          <details>
-            <summary>Which service should I choose?</summary>
-            <p>Choose the Strategy Session if you have 1-2 specific questions. Choose the Full Financial Plan if you want a comprehensive written roadmap.</p>
-          </details>
+<section class="band end"><div class="in"><h2>Bring me your question.</h2><div class="acts"><a class="btn pale" href="https://calendly.com/aerdenllc/60min">Book a session, $225</a><a href="contact.html">Send a message</a></div></div></section>
+</main>
 
-          <details>
-            <summary>How do I pay for the Strategy Session?</summary>
-            <p>Payment is collected at the time of booking through the scheduling link. The fee is non-refundable after the session.</p>
-          </details>
-          
-          <details>
-            <summary>Can I reschedule my Strategy Session?</summary>
-            <p>You may reschedule up to two times at no additional cost, as long as changes are made at least 48 hours before your session. A third reschedule requires a new fee. Missed sessions without the required notice will result in a forfeited fee.</p>
-          </details>
-
-          <details>
-            <summary>Can I upgrade from a Strategy Session to a Full Plan?</summary>
-            <p>Yes. If you decide you'd like more comprehensive planning after a Strategy Session, we can discuss moving forward with a Full Financial Plan. The $225 Strategy Session fee is separate and does not apply toward the Full Plan fee.</p>
-          </details>
-
-          <details>
-            <summary>What's included in the Full Financial Plan?</summary>
-            <p>The Full Financial Plan includes an in-depth intake process, review of relevant documents, analysis across multiple planning areas (retirement, investing, cash flow, risk management), a written financial plan with prioritized recommendations, and multiple planning meetings over a defined engagement period.</p>
-          </details>
-
-          <details>
-            <summary>How does payment work for the Full Financial Plan?</summary>
-            <p>The Full Financial Plan fee ($2,500) is paid in advance before services begin. If you terminate the service early, any unearned fees will be refunded.</p>
-          </details>
-
-          <details>
-            <summary>Do you manage investments?</summary>
-            <p>No. All services are advice-only. You keep full control and implement your own decisions with your chosen service provider.</p>
-          </details>
-          
-          <details>
-            <summary>Do you take custody of accounts or place trades?</summary>
-            <p>No. The firm does not take custody, execute trades, or monitor accounts on an ongoing basis.</p>
-          </details>
-
-          <details>
-            <summary>What don't you do?</summary>
-            <p>I do not manage investments on an ongoing basis, charge asset-based fees (AUM billing), place trades or monitor accounts continuously, sell products or receive commissions, have affiliations with financial firms or product providers, or take control of your money. You maintain full control and are responsible for making any changes with your chosen provider.</p>
-          </details>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
- <footer class="site-footer">
-  <div class="footer-inner">
-    <!-- Left: logo + © -->
-    <div class="footer-left">
-      <img src="static/aerdenllcfavicon.png" alt="Aerden LLC logo" class="footer-logo">
-      <div>
-        <p class="footer-name">Aerden LLC</p>
-        <p class="footer-copy">© 2025 Aerden LLC. All rights reserved.</p>
-      </div>
-    </div>
-
-<div class="footer-center">
-  <h4>Contact Us</h4>
-  <a href="/contact.html" class="contact-link">Send a Message</a>
-</div>
-
-
-
-    <!-- Right: disclosures -->
-    <div class="footer-right">
-      <h4>Disclosures</h4>
-      <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms and Legal Disclaimers</a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>Advisory services provided by Aerden LLC</p>
-    <p>CFP® and CERTIFIED FINANCIAL PLANNER™ are certification marks owned by the Certified Financial Planner Board of Standards, Inc.</p>
-    <p>Mallory Warren is authorized by CFP Board to use the CFP® marks in the U.S.</p>
-    <p>Aerden LLC provides advice-only financial planning services and does not provide discretionary investment management.</p>
-  </div>
-</footer>
-
-
-  <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
-  </script>
-  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+<footer><div class="in">
+  <div><a class="brand" href="#top" style="color:#fff"><img src="img/mark.png" alt="">Aerden LLC</a>
+    <nav aria-label="Footer"><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and legal disclaimers</a><a href="https://adviserinfo.sec.gov/firm/summary/339595">Form ADV and public record</a></nav></div>
+  <div><p>Aerden LLC is a registered investment adviser in the State of North Carolina. Registration does not imply a certain level of skill or training.</p>
+    <p>Aerden LLC provides advice-only financial planning services and does not provide discretionary investment management. Investing involves risk, including the possible loss of principal.</p>
+    <p>CFP® and CERTIFIED FINANCIAL PLANNER™ are certification marks owned by the Certified Financial Planner Board of Standards, Inc. Mallory Warren is authorized by CFP Board to use the CFP® marks in the U.S.</p>
+    <p>© 2026 Aerden LLC. All rights reserved.</p></div>
+</div></footer>
 </body>
 </html>
