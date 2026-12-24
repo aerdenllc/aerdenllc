@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Intake form | Aerden LLC</title>
-<meta name="claude:search" content="Intake form for Aerden LLC, an advice-only financial planning firm. A visitor says who they are, which service interests them, what they want to discuss and when, then sends it and gets a reply by email. White form beside a dark panel.">
-<meta name="description" content="Tell Mallory Warren, CFP®, what you'd like to talk through. It takes about three minutes, and there's no charge or commitment.">
+<meta name="claude:search" content="Intake form for Aerden LLC, an advice-only financial planning firm. In three short steps a visitor says what they want to discuss, where their finances stand, which service interests them and how to reach them, then sends it and gets a reply by email. White form beside a dark panel.">
+<meta name="description" content="Tell Mallory Warren, CFP®, what you'd like to talk through. It takes about four minutes, and there's no charge or commitment.">
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,11 +56,18 @@ textarea{min-height:140px;resize:vertical}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.picks.one{grid-template-columns:minmax(0,1fr)}
 .pick{display:flex;gap:12px;align-items:center;min-height:50px;padding:10px 14px;border:1px solid var(--line);cursor:pointer;line-height:1.35}
 .pick:hover{border-color:var(--ink)}.pick:has(:checked){background:var(--shirt);border-color:var(--ink)}
+.pick small{display:block;margin-top:2px}
 .pick:has(:disabled){opacity:.5;cursor:default}
 input[type=radio],input[type=checkbox]{width:19px;height:19px;flex:none;margin:0;accent-color:var(--ink)}
+.q>label.ok{font-weight:400}
 .ok{display:flex;gap:12px;align-items:flex-start;font-size:16px}.ok input{margin-top:3px}
 .err{color:#9b1c1c;font-weight:600}
 button.btn{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}button:disabled{opacity:.6}
+textarea.short{min-height:84px}
+.prog p{font-weight:600;outline:0}.prog div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.prog i{height:4px;background:var(--line)}.prog i.on{background:var(--ink)}
+.miss{color:#9b1c1c;font-size:15px;font-weight:600}[aria-invalid]:not([type=radio],[type=checkbox]){border:2px solid #9b1c1c}
+.go{display:flex;gap:14px}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.line:hover{background:var(--wall)}
 .trap{position:absolute;left:-9999px}
 .done{display:grid;gap:20px;align-content:start}
 footer{background:#1b1714;color:#cfc6ba;font-size:15px;padding-block:48px}
@@ -77,41 +84,47 @@ footer nav a{padding-block:10px;text-decoration:none}footer p+p{margin-top:12px}
 <aside><div class="side">
   <a class="brand" href="index.html"><img src="img/mark.png" alt="">Aerden LLC</a>
   <h1>Tell me what's on your mind.</h1>
-  <p>It takes about three minutes. There's no charge, and sending it doesn't commit you to anything.</p>
+  <p>It takes about four minutes, and most of it is choosing from a list. There's no charge, and sending it doesn't commit you to anything.</p>
   <ol><li><b>I read it myself.</b> You'll hear from me by email within 48 hours on business days.</li><li><b>We work out the fit.</b> We'll talk about which service makes sense, if any.</li><li><b>Then we set a time.</b> You only pay once we've agreed to work together.</li></ol>
   <img class="me" src="img/mallory-standing-800.jpg" srcset="img/mallory-standing-800.jpg 800w,img/mallory-standing-1400.jpg 1400w" sizes="(max-width:860px) 90vw,34vw" alt="Mallory Warren smiling with hands on hips, in a dark linen blazer and white shirt">
 </div></aside>
 <main>
 <form id="intake" action="https://formspree.io/f/mbdanjee" method="POST">
-  <fieldset><legend>About you</legend>
+  <div class="prog" id="prog" hidden><p id="count" tabindex="-1"></p><div><i></i><i></i><i></i></div></div>
+  <fieldset><legend>What brings you here</legend>
+    <div class="q" role="group" aria-labelledby="l-q-sit" id="q-sit"><span class="lab" id="l-q-sit">Which sounds most like you?</span><div class="picks one"><label class="pick"><input type="radio" name="Situation" id="Situation0" value="I have a solid base and want to know what I'm missing" required><span>I have a solid base and want to know what I'm missing</span></label><label class="pick"><input type="radio" name="Situation" id="Situation1" value="I have a specific question or want a second opinion" required><span>I have a specific question or want a second opinion</span></label><label class="pick"><input type="radio" name="Situation" id="Situation2" value="A big change or decision is coming up" required><span>A big change or decision is coming up</span></label><label class="pick"><input type="radio" name="Situation" id="Situation3" value="I'm still building the basics" required><span>I'm still building the basics</span></label></div></div>
+    <div class="q" role="group" aria-labelledby="l-topics" id="topics"><span class="lab" id="l-topics">What would you like to focus on?</span><small>Choose up to three.</small><div class="picks"><label class="pick"><input type="checkbox" name="Topics" id="Topics0" value="Retirement planning"><span>Retirement planning</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics1" value="Investments and portfolio review"><span>Investments and portfolio review</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics2" value="401(k)s, IRAs and rollovers"><span>401(k)s, IRAs and rollovers</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics3" value="Taxes and account types"><span>Taxes and account types</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics4" value="Stock or equity compensation"><span>Stock or equity compensation</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics5" value="Cash flow and debt"><span>Cash flow and debt</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics6" value="Saving for kids"><span>Saving for kids</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics7" value="A major life change"><span>A major life change</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics8" value="Insurance and other risks"><span>Insurance and other risks</span></label><label class="pick"><input type="checkbox" name="Topics" id="Topics9" value="Something else"><span>Something else</span></label></div></div>
+    <div class="q"><label for="why">What's prompting this now?</label><small>A few sentences is plenty. Please leave out account numbers, Social Security numbers and passwords.</small><textarea id="why" name="What prompted this" maxlength="3000" required></textarea></div>
+    <div class="q"><label for="one">If we only got to one thing, what should it be?</label><small>For example: "Can I afford to retire at 58?" or "Am I paying too much for my funds?"</small><textarea class="short" id="one" name="The one thing" maxlength="1000" required></textarea></div>
+  </fieldset>
+  <fieldset><legend>Where things stand</legend>
+    <div class="q" role="group" aria-labelledby="l-q-how" id="q-how"><span class="lab" id="l-q-how">How do you manage your money today?</span><div class="picks"><label class="pick"><input type="radio" name="Manages money" id="Managesmoney0" value="On my own" required><span>On my own</span></label><label class="pick"><input type="radio" name="Manages money" id="Managesmoney1" value="With an advisor" required><span>With an advisor</span></label><label class="pick"><input type="radio" name="Manages money" id="Managesmoney2" value="A mix of both" required><span>A mix of both</span></label><label class="pick"><input type="radio" name="Manages money" id="Managesmoney3" value="I haven't given it much attention" required><span>I haven't given it much attention</span></label></div></div>
+    <div class="q" role="group" aria-labelledby="l-q-who" id="q-who"><span class="lab" id="l-q-who">Who are we planning for?</span><div class="picks"><label class="pick"><input type="radio" name="Planning for" id="Planningfor0" value="Just me" required><span>Just me</span></label><label class="pick"><input type="radio" name="Planning for" id="Planningfor1" value="Me and my partner" required><span>Me and my partner</span></label><label class="pick"><input type="radio" name="Planning for" id="Planningfor2" value="My whole family" required><span>My whole family</span></label></div></div>
+    <div class="q" role="group" aria-labelledby="l-q-have" id="q-have"><span class="lab" id="l-q-have">What do you already have in place?</span><small>Optional. Choose any that apply.</small><div class="picks"><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace0" value="Workplace plan, such as a 401(k)"><span>Workplace plan, such as a 401(k)</span></label><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace1" value="IRA or Roth IRA"><span>IRA or Roth IRA</span></label><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace2" value="Brokerage account"><span>Brokerage account</span></label><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace3" value="Health savings account"><span>Health savings account</span></label><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace4" value="Emergency savings"><span>Emergency savings</span></label><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace5" value="Home or rental property"><span>Home or rental property</span></label><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace6" value="A business"><span>A business</span></label><label class="pick"><input type="checkbox" name="Already in place" id="Alreadyinplace7" value="Will or trust"><span>Will or trust</span></label></div></div>
+    <div class="q"><label for="assets">Roughly how much do you have in savings and investments?</label><small>Optional, and there's no minimum. It helps me suggest the right service. Leave out your home.</small><select id="assets" name="Savings and investments"><option value="">Choose one</option><option>Under $50k</option><option>$50k to $250k</option><option>$250k to $750k</option><option>$750k to $2M</option><option>Over $2M</option><option>Prefer not to say</option></select></div>
+  </fieldset>
+  <fieldset><legend>Next steps</legend>
+    <div class="q" role="group" aria-labelledby="l-q-svc" id="q-svc"><span class="lab" id="l-q-svc">Which service are you leaning toward?</span><div class="picks one"><label class="pick"><input type="radio" name="Service" id="session" value="Strategy Session, $225" required><span>Strategy Session, $225<small>One 60-minute meeting on one or two questions</small></span></label><label class="pick"><input type="radio" name="Service" id="plan" value="Full Financial Plan, $2,500" required><span>Full Financial Plan, $2,500<small>A complete look at your finances and a written plan</small></span></label><label class="pick"><input type="radio" name="Service" id="unsure" value="I'm not sure yet" required><span>I'm not sure yet<small>I'll suggest one when I reply</small></span></label></div></div>
     <div class="row">
-      <div class="q"><label for="fullName">Full name</label><input type="text" id="fullName" name="fullName" autocomplete="name" required></div>
+      <div class="q"><label for="timing">When would you like to meet?</label><select id="timing" name="Timing" required><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In one to three months</option><option>I'm flexible</option></select></div>
+      <div class="q"><label for="deadline">Any deadline I should know about?</label><input type="text" id="deadline" name="Deadline" maxlength="200" placeholder="Optional"></div>
+    </div>
+    <div class="row">
+      <div class="q"><label for="fullName">Full name</label><input type="text" id="fullName" name="Name" autocomplete="name" maxlength="120" required></div>
       <div class="q"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
     </div>
     <div class="row">
-      <div class="q"><label for="state">State of residence</label><select id="state" name="state" required><option value="">Choose one</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Outside the U.S.</option></select></div>
-      <div class="q"><label for="age">Age range</label><select id="age" name="age" required><option value="">Choose one</option><option>Under 30</option><option>30 to 39</option><option>40 to 49</option><option>50 to 59</option><option>60 or over</option></select></div>
+      <div class="q"><label for="state">State of residence</label><select id="state" name="State" required><option value="">Choose one</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Outside the U.S.</option></select></div>
+      <div class="q"><label for="age">Age range</label><select id="age" name="Age range" required><option value="">Choose one</option><option>Under 30</option><option>30 to 39</option><option>40 to 49</option><option>50 to 59</option><option>60 or over</option></select></div>
     </div>
-  </fieldset>
-  <fieldset><legend>What you'd like to talk about</legend>
-    <div class="q" role="group" aria-labelledby="l1"><span class="lab" id="l1">Which best describes you?</span><div class="picks one"><label class="pick"><input type="radio" name="situation" id="situation0" value="I have a solid base and want to know what I'm missing" required><span>I have a solid base and want to know what I'm missing</span></label><label class="pick"><input type="radio" name="situation" id="situation1" value="I have a specific question or want a second opinion" required><span>I have a specific question or want a second opinion</span></label><label class="pick"><input type="radio" name="situation" id="situation2" value="A big change or decision is coming up" required><span>A big change or decision is coming up</span></label><label class="pick"><input type="radio" name="situation" id="situation3" value="I'm still building the basics" required><span>I'm still building the basics</span></label></div></div>
-    <div class="q" role="group" aria-labelledby="l2"><span class="lab" id="l2">What would you like help with?</span><small id="topicNote">Choose up to three.</small><div class="picks" id="topics"><label class="pick"><input type="checkbox" name="topics" id="topics0" value="Retirement planning"><span>Retirement planning</span></label><label class="pick"><input type="checkbox" name="topics" id="topics1" value="Investments and portfolio review"><span>Investments and portfolio review</span></label><label class="pick"><input type="checkbox" name="topics" id="topics2" value="401(k)s, IRAs and rollovers"><span>401(k)s, IRAs and rollovers</span></label><label class="pick"><input type="checkbox" name="topics" id="topics3" value="Tax-aware planning"><span>Tax-aware planning</span></label><label class="pick"><input type="checkbox" name="topics" id="topics4" value="Equity compensation"><span>Equity compensation</span></label><label class="pick"><input type="checkbox" name="topics" id="topics5" value="Cash flow and debt"><span>Cash flow and debt</span></label><label class="pick"><input type="checkbox" name="topics" id="topics6" value="Saving for kids"><span>Saving for kids</span></label><label class="pick"><input type="checkbox" name="topics" id="topics7" value="A major life change"><span>A major life change</span></label><label class="pick"><input type="checkbox" name="topics" id="topics8" value="Something else"><span>Something else</span></label></div></div>
-    <div class="q"><label for="discuss">What's going on, and what would you most like to walk away with?</label><small>A few sentences is plenty. Please leave out account numbers, Social Security numbers and passwords.</small><textarea id="discuss" name="discuss" required></textarea></div>
-    <div class="q"><label for="inPlace">What do you already have in place?</label><small>Optional. For example, a 401(k), an emergency fund, a brokerage account or a will.</small><input type="text" id="inPlace" name="inPlace"></div>
-  </fieldset>
-  <fieldset><legend>Finding the right fit</legend>
-    <div class="q" role="group" aria-labelledby="l3"><span class="lab" id="l3">Which service are you interested in?</span><div class="picks one"><label class="pick"><input type="radio" name="service" id="session" value="Strategy Session, $225" required><span>Strategy Session, $225</span></label><label class="pick"><input type="radio" name="service" id="plan" value="Full Financial Plan, $2,500" required><span>Full Financial Plan, $2,500</span></label><label class="pick"><input type="radio" name="service" id="unsure" value="I'm not sure yet" required><span>I'm not sure yet</span></label></div></div>
-    <div class="row">
-      <div class="q"><label for="assets">Savings and investments</label><small>Optional. Leave out your home.</small><select id="assets" name="assets"><option value="">Choose one</option><option>Under $50k</option><option>$50k to $250k</option><option>$250k to $750k</option><option>$750k to $2M</option><option>Over $2M</option><option>Prefer not to say</option></select></div>
-      <div class="q"><label for="timing">When would you like to meet?</label><small>I'll do my best to match it.</small><select id="timing" name="timing" required><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In one to three months</option><option>I'm flexible</option></select></div>
-    </div>
+    <div class="q"><label for="heard">How did you hear about me?</label><select id="heard" name="Heard through"><option value="">Optional</option><option>Someone I know</option><option>Social media</option><option>Online search</option><option>An advisor directory</option><option>Other</option></select></div>
+    <div class="q"><label class="ok"><input type="checkbox" id="agree" name="Agreed to terms" value="Yes" required><span>I've read the <a href="privacy.html" target="_blank">privacy policy</a> and <a href="terms.html" target="_blank">terms and disclaimers</a>. I understand that sending this form doesn't make me a client of Aerden LLC and isn't a request for immediate advice.</span></label></div>
   </fieldset>
   <label class="trap" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-  <label class="ok"><input type="checkbox" id="agree" name="agree" value="yes" required><span>I've read the <a href="privacy.html" target="_blank">privacy policy</a> and <a href="terms.html" target="_blank">terms and disclaimers</a>. I understand that sending this form doesn't make me a client of Aerden LLC and isn't a request for immediate advice.</span></label>
   <p class="err" id="err" role="alert" hidden></p>
-  <button class="btn" id="send">Send my intake</button>
+  <div class="go"><button class="btn line" type="button" id="back" hidden>Back</button><button class="btn" id="send">Send my intake</button></div>
 </form>
-<section class="done" id="done" tabindex="-1" hidden><h2>Thank you. I have your intake.</h2><p>I'll read it and email you within 48 hours on business days. If you don't see a reply, please check your spam folder.</p><p><a href="index.html">Back to the home page</a></p></section>
+<section class="done" id="done" tabindex="-1" hidden><h2>Thank you, <span id="who">I have your intake</span>.</h2><p>I'll read it myself and email you at <b id="to"></b> within 48 hours on business days.</p><p>In that email I'll tell you which service I think fits, or ask a question or two if I need to know more. There's nothing to pay or prepare for now.</p><p>If you don't see a reply, please check your spam folder.</p><p><a href="index.html">Back to the home page</a></p></section>
 </main>
 </div>
 <footer><div class="in">
@@ -124,27 +137,60 @@ footer nav a{padding-block:10px;text-decoration:none}footer p+p{margin-top:12px}
 </div></footer>
 <script>
 {
-const $=i=>document.getElementById(i),form=$('intake'),boxes=[...document.querySelectorAll('#topics input')];
+const $=i=>document.getElementById(i),form=$('intake'),steps=[...form.querySelectorAll('fieldset')],boxes=[...document.querySelectorAll('#topics input')];
+const next=['Continue','Continue','Send my intake'];let at=0;
+form.noValidate=true;$('prog').hidden=false;
 const want=new URLSearchParams(location.search).get('service');
 if(['session','plan','unsure'].includes(want))$(want).checked=true;
-const show=t=>{$('err').textContent=t;$('err').hidden=!t};
+const say=t=>{$('err').textContent=t;$('err').hidden=!t};
+const show=(n,move)=>{
+  at=n;steps.forEach((s,i)=>s.hidden=i!==n);
+  $('count').textContent=`Step ${n+1} of 3`;
+  document.querySelectorAll('#prog i').forEach((b,i)=>b.className=i<=n?'on':'');
+  $('back').hidden=!n;$('send').textContent=next[n];say('');
+  if(move){form.scrollIntoView({block:'start'});$('count').focus({preventScroll:true})}
+};
 const cap=()=>{const full=boxes.filter(b=>b.checked).length>2;boxes.forEach(b=>b.disabled=full&&!b.checked)};
-$('topics').addEventListener('change',()=>{cap();show('')});cap();
+const clear=q=>{if(!q)return;q.querySelector('.miss')?.remove();q.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')})};
+const flag=(el,text)=>{
+  const q=el.closest('.q');if(q.querySelector('.miss'))return;
+  const p=document.createElement('p');p.className='miss';p.id='miss-'+el.id;p.textContent=text;q.append(p);
+  el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',p.id);
+};
+const check=s=>{
+  s.querySelectorAll('.q').forEach(clear);
+  for(const e of s.querySelectorAll('input,select,textarea')){
+    const blank=e.matches('textarea,[type=text]')&&e.required&&!e.value.trim();
+    if(e.validity.valid&&!blank)continue;
+    flag(e,e.id==='agree'?'Please tick this box to continue.':e.type==='email'?'Please enter an email address I can reply to.':e.matches('select,[type=radio]')?'Please choose one.':'Please fill this in.');
+  }
+  if(s.contains(boxes[0])&&!boxes.some(b=>b.checked))flag(boxes[0],'Please choose at least one.');
+  const bad=s.querySelector('[aria-invalid]');
+  if(bad){bad.closest('.q').scrollIntoView({block:'center'});bad.focus({preventScroll:true})}
+  return !bad;
+};
+form.addEventListener('input',e=>clear(e.target.closest('.q')));
+$('topics').addEventListener('change',cap);
+$('back').addEventListener('click',()=>show(at-1,true));
 form.addEventListener('submit',async e=>{
-  e.preventDefault();show('');
-  const d=new FormData(form),topics=d.getAll('topics');
-  if(!topics.length){show('Please choose at least one topic you would like help with.');boxes[0].focus();return}
-  const data=Object.fromEntries(d);data.topics=topics.join(', ');data._subject='New intake: '+data.fullName;
-  $('send').disabled=true;$('send').textContent='Sending…';
+  e.preventDefault();say('');
+  if(!check(steps[at]))return;
+  if(at<2)return show(at+1,true);
+  const d=new FormData(form),data={};
+  for(const k of new Set(d.keys())){const v=d.getAll(k).filter(Boolean).join('; ');if(v)data[k]=v}
+  data._subject=`New intake: ${data.Name} | ${data.Service.split(',')[0]} | ${data.Timing}`;
+  $('send').disabled=$('back').disabled=true;$('send').textContent='Sending…';
   try{
     const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     if(!r.ok)throw 0;
-    form.hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'start'});
+    $('who').textContent=data.Name.trim().split(/\s+/)[0];$('to').textContent=data.email;
+    form.hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'start'});
   }catch{
-    show("Your form didn't send. Your answers are still here, so please try again, or email mallory.aerdenllc@outlook.com.");
+    say("Your form didn't send. Your answers are still here, so please try again, or email mallory.aerdenllc@outlook.com.");
   }
-  $('send').disabled=false;$('send').textContent='Send my intake';
+  $('send').disabled=$('back').disabled=false;$('send').textContent=next[2];
 });
+cap();show(0);
 }
 </script>
 </body>
