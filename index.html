@@ -9,7 +9,7 @@
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--door:#0b0d0c;--jacket:#3a2f26;--wall:#d9cfc0;--shirt:#dce8f5;--ink:#211c17;--soft:#5d5349;--line:#d8d0c5}
 *{box-sizing:border-box;min-width:0}
@@ -19,6 +19,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:4px}
 h1,h2,h3,.price{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;font-variation-settings:'opsz' 26}
 h1{font-size:clamp(42px,5.6vw,76px);letter-spacing:-.015em}
+h1 em{display:inline-block}
 h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.01em}
 h3{font-size:clamp(25px,2.4vw,32px)}
 p{margin:0;max-width:64ch}
@@ -54,6 +55,10 @@ nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underl
 .svc .btn{margin-top:auto;align-self:start}
 .svc small{font-size:15px;line-height:1.5}
 
+.know{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}.know p{font-size:19px}
+.know li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.know li::before{content:"";position:absolute;left:2px;top:23px;width:18px;height:1px;background:var(--ink)}.know ul{margin-top:14px}
+.then{font-weight:600;margin:clamp(40px,5vw,72px) 0 18px}
 .looks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
 .looks li{padding:28px clamp(20px,3vw,44px) 0 0}.looks li+li{padding-left:clamp(20px,3vw,44px);border-left:1px solid var(--line)}
 .looks p{margin-top:12px;color:var(--soft)}
@@ -73,8 +78,9 @@ nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underl
 .about .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
 .about .pic{height:100%;min-height:420px}.about .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .about .txt{display:grid;gap:18px}
-.topics{columns:2;column-gap:64px;font:500 clamp(24px,2.7vw,36px)/1.2 "Bodoni Moda",Didot,Georgia,serif;font-variation-settings:'opsz' 22}
-.topics li{break-inside:avoid;padding-block:16px;border-bottom:1px solid var(--line)}
+.areas{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-bottom:1px solid var(--line)}
+.areas li{display:grid;grid-template-columns:minmax(150px,2fr) 3fr;gap:8px 24px;align-items:baseline;padding-block:26px;border-top:1px solid var(--line)}
+.areas p{color:var(--soft)}
 
 .faq{display:grid;grid-template-columns:1fr 1.6fr;gap:32px 64px}
 details{border-bottom:1px solid var(--line)}
@@ -98,13 +104,13 @@ footer p+p{margin-top:12px}
  .shot{position:relative;inset:auto;height:112vw;max-height:720px}
  .shot img{object-position:50% 62%}
  .shot::after{background:linear-gradient(180deg,var(--door),transparent 16%)}
- .top,.two,.terms .in,.about .in,.faq,footer .in{grid-template-columns:minmax(0,1fr)}
+ .top,.two,.know,.areas,.terms .in,.about .in,.faq,footer .in{grid-template-columns:minmax(0,1fr)}
  .looks{grid-template-columns:minmax(0,1fr)}.looks li,.looks li+li{padding:24px 0;border-left:0}.looks li+li{border-top:1px solid var(--line)}
  .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--ink);gap:28px}
  .steps li{padding:0 0 0 24px}.steps li::before{top:8px;left:-6px}
  .about .pic{min-height:0;height:110vw}
 }
-@media(max-width:560px){.topics{columns:1}}
+@media(max-width:560px){.areas li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -116,7 +122,7 @@ footer p+p{margin-top:12px}
       <nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a class="btn pale" href="intake.html">Start your intake</a></nav>
     </header>
     <div class="lead">
-      <h1>Financial clarity, on your terms.</h1>
+      <h1>Financial clarity, <em>on your terms.</em></h1>
       <p>You've built something good. Get a clear, professional second look at it with Mallory Warren, CFP®.</p>
       <div class="acts"><a class="btn pale" href="intake.html">Start your intake</a><a href="#services">Compare services</a></div>
       <small>Advice-only, flat fees, and a fiduciary to you</small>
@@ -127,7 +133,19 @@ footer p+p{margin-top:12px}
 
 <main>
 <section class="band" id="who"><div class="in">
-  <div class="top"><h2>For people who already have a lot in place</h2><p>Most people who come to me are saving, investing and making thoughtful decisions already. They want an experienced professional to look at how it all fits together and tell them plainly where they stand.</p></div>
+  <div class="know">
+    <h2>You've done the hard part. <em>Now get a second pair of eyes on it.</em></h2>
+    <div>
+      <p>Most people who come to me already save, invest and make thoughtful decisions. You might recognize yourself here:</p>
+      <ul>
+        <li>Nobody has ever looked at all of it at once.</li>
+        <li>Your accounts have piled up over several jobs or providers.</li>
+        <li>You manage your own money, and you'd like to keep it that way.</li>
+        <li>A big decision is coming, and you want to think it through first.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="then">Here's what we'll sort out:</p>
   <ul class="looks">
     <li><h3>What to keep</h3><p>The choices that are already serving you, and why, so you can stop second-guessing them.</p></li>
     <li><h3>What's been overlooked</h3><p>The gaps that are hard to spot from the inside, such as old accounts, overlapping funds or a plan that hasn't kept up with your life.</p></li>
@@ -136,7 +154,7 @@ footer p+p{margin-top:12px}
 </div></section>
 
 <section class="band" id="services" style="padding-top:0"><div class="in">
-  <div class="top"><h2>Two ways to work together</h2><p>Both are advice-only. I don't manage investments, place trades or take custody of your accounts.</p></div>
+  <div class="top"><h2>Two ways to <em>work together</em></h2><p>Both are advice-only. I don't manage investments, place trades or take custody of your accounts.</p></div>
   <div class="two">
     <article class="svc">
       <h3>Strategy Session</h3>
@@ -159,7 +177,7 @@ footer p+p{margin-top:12px}
 </div></section>
 
 <section class="band" id="how"><div class="in">
-  <div class="top"><h2>How we get started</h2><p>I take on a limited number of one-on-one meetings each month, so every conversation starts with a short form instead of a calendar.</p></div>
+  <div class="top"><h2>How we <em>get started</em></h2><p>I take on a limited number of one-on-one meetings each month, so every conversation starts with a short form instead of a calendar.</p></div>
   <ol class="steps">
     <li><b>Send your intake</b><p>Tell me what you'd like to talk through. It takes about three minutes.</p></li>
     <li><b>We talk by email</b><p>I read every form myself and reply within 48 hours on business days.</p></li>
@@ -188,12 +206,20 @@ footer p+p{margin-top:12px}
     <p>At Fidelity Investments, from 2021 to 2025, I worked with high-net-worth individuals and families on long-term plans, investing, taxes, income and legacy. My advisory practice supported ongoing relationships of $600 million in client assets.</p>
     <p>Today I bring that experience to a warm, education-forward practice that keeps things clear and centered on what matters to you.</p>
     <p><b>CERTIFIED FINANCIAL PLANNER®</b><br>BSBA in Marketing, Western Carolina University</p>
+    <p><a href="https://adviserinfo.sec.gov/firm/summary/339595">Check my firm's public record</a></p>
   </div>
 </div></section>
 
-<section class="band"><div class="in">
-  <div class="top"><h2>What we can talk about</h2></div>
-  <ul class="topics"><li>Retirement planning</li><li>Portfolio review</li><li>401(k)s and rollovers</li><li>A second opinion on your plan</li><li>Cash flow and debt</li><li>Investing for kids</li><li>Life and money decisions</li><li>Something else on your mind</li></ul>
+<section class="band" id="questions"><div class="in">
+  <div class="top"><h2>Questions we can <em>work through</em></h2><p>A Strategy Session covers one or two of these. A Full Financial Plan looks at how they fit together.</p></div>
+  <ul class="areas">
+    <li><h3>Cash flow</h3><p>Is enough of your money going where you actually want it to go?</p></li>
+    <li><h3>Investments</h3><p>Is each fund doing a different job, at a reasonable cost?</p></li>
+    <li><h3>Retirement</h3><p>Are you on course, and using the right accounts to get there?</p></li>
+    <li><h3>Taxes</h3><p>Do your account types suit the taxes you pay now and may pay later?</p></li>
+    <li><h3>Risk</h3><p>How would your plan hold up if your income stopped or the market fell?</p></li>
+    <li><h3>Life changes</h3><p>What would a move, a new job, a child or a divorce change?</p></li>
+  </ul>
 </div></section>
 
 <section class="band" id="faq" style="padding-top:0"><div class="in faq">
@@ -209,7 +235,7 @@ footer p+p{margin-top:12px}
   </div>
 </div></section>
 
-<section class="band end"><div class="in"><h2>Tell me where you are, and what you're wondering about.</h2><div class="acts"><a class="btn pale" href="intake.html">Start your intake</a></div></div></section>
+<section class="band end"><div class="in"><h2>Tell me where you are, and <em>what you're wondering about.</em></h2><div class="acts"><a class="btn pale" href="intake.html">Start your intake</a></div></div></section>
 </main>
 
 <footer><div class="in">
