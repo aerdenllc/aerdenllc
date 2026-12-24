@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aerden LLC | Advice-Only Financial Planning</title>
-<meta name="claude:search" content="Home page for Aerden LLC, an advice-only financial planning firm. Visitors compare a one-time strategy session with a full financial plan, read about the planner and the refund terms, and book. Dark opening screen with a large portrait, then white and stone sections.">
-<meta name="description" content="Advice-only financial planning with Mallory Warren, CFP®. Book a one-time Strategy Session or a Full Financial Plan for a flat fee.">
+<meta name="claude:search" content="Home page for Aerden LLC, an advice-only financial planning firm. Visitors compare a one-time strategy session with a full financial plan, read about the planner and the refund terms, and send an intake form to ask about working together. Dark opening screen with a large portrait, then white and stone sections.">
+<meta name="description" content="Advice-only financial planning with Mallory Warren, CFP®. A professional second look at your finances, for a flat fee. Start with a short intake form.">
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +54,11 @@ nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underl
 .svc .btn{margin-top:auto;align-self:start}
 .svc small{font-size:15px;line-height:1.5}
 
+.looks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.looks li{padding:28px clamp(20px,3vw,44px) 0 0}.looks li+li{padding-left:clamp(20px,3vw,44px);border-left:1px solid var(--line)}
+.looks p{margin-top:12px;color:var(--soft)}
+.unsure{margin-top:28px;font-size:18px}
+
 .terms{background:var(--shirt)}
 .terms .in{display:grid;grid-template-columns:1fr 1.5fr;gap:32px 64px}
 .terms dl{margin:0;display:grid;gap:20px}
@@ -80,7 +85,7 @@ details[open] summary::after{content:"–"}
 details p{padding-bottom:20px;color:var(--soft)}
 
 .end{background:var(--jacket);color:#fff}
-.end .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.end h2{max-width:17em}.end .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
 footer{background:var(--door);color:#cfc6ba;font-size:15px;padding-block:48px}
 footer .in{display:grid;grid-template-columns:1fr 1.8fr;gap:32px 64px}
 footer nav{flex-direction:column;align-items:flex-start;gap:0;color:#fff;margin-top:14px}
@@ -94,6 +99,7 @@ footer p+p{margin-top:12px}
  .shot img{object-position:50% 62%}
  .shot::after{background:linear-gradient(180deg,var(--door),transparent 16%)}
  .top,.two,.terms .in,.about .in,.faq,footer .in{grid-template-columns:minmax(0,1fr)}
+ .looks{grid-template-columns:minmax(0,1fr)}.looks li,.looks li+li{padding:24px 0;border-left:0}.looks li+li{border-top:1px solid var(--line)}
  .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--ink);gap:28px}
  .steps li{padding:0 0 0 24px}.steps li::before{top:8px;left:-6px}
  .about .pic{min-height:0;height:72vw}
@@ -107,29 +113,38 @@ footer p+p{margin-top:12px}
   <div class="in">
     <header>
       <a class="brand" href="#top" id="top"><img src="img/mark.png" alt="">Aerden LLC</a>
-      <nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a class="btn pale" href="https://calendly.com/aerdenllc/60min">Book a session</a></nav>
+      <nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a class="btn pale" href="intake.html">Start your intake</a></nav>
     </header>
     <div class="lead">
       <h1>Financial clarity, on your terms.</h1>
-      <p>Advice-only planning with Mallory Warren, CFP®. Flat fees, and your accounts stay in your hands.</p>
-      <div class="acts"><a class="btn pale" href="https://calendly.com/aerdenllc/60min">Book a session, $225</a><a href="#services">Compare services</a></div>
-      <small>CFP® professional and fiduciary</small>
+      <p>You've built something good. Get a clear, professional second look at it with Mallory Warren, CFP®.</p>
+      <div class="acts"><a class="btn pale" href="intake.html">Start your intake</a><a href="#services">Compare services</a></div>
+      <small>Advice-only, flat fees, and a fiduciary to you</small>
     </div>
   </div>
   <div class="shot"><img src="img/mallory-valencia-1500.jpg" srcset="img/mallory-valencia-800.jpg 800w,img/mallory-valencia-1500.jpg 1500w" sizes="(max-width:860px) 100vw,54vw" alt="Mallory Warren smiling, in a dark linen blazer and white shirt"></div>
 </div>
 
 <main>
-<section class="band" id="services"><div class="in">
+<section class="band" id="who"><div class="in">
+  <div class="top"><h2>For people who already have a lot in place</h2><p>Most people who come to me are saving, investing and making thoughtful decisions already. They want an experienced professional to look at how it all fits together and tell them plainly where they stand.</p></div>
+  <ul class="looks">
+    <li><h3>What to keep</h3><p>The choices that are already serving you, and why, so you can stop second-guessing them.</p></li>
+    <li><h3>What's been overlooked</h3><p>The gaps that are hard to spot from the inside, such as old accounts, overlapping funds or a plan that hasn't kept up with your life.</p></li>
+    <li><h3>What to do first</h3><p>Your next steps in order of importance, so your time goes to the decisions that matter most.</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="services" style="padding-top:0"><div class="in">
   <div class="top"><h2>Two ways to work together</h2><p>Both are advice-only. I don't manage investments, place trades or take custody of your accounts.</p></div>
   <div class="two">
     <article class="svc">
       <h3>Strategy Session</h3>
       <div class="price">$225</div>
       <p>For one or two specific questions, or a second opinion on a decision.</p>
-      <ul><li>One 60-minute meeting by video or phone</li><li>A short questionnaire beforehand, so we use the hour well</li><li>Guidance on one or two topics you choose</li><li>A written summary with prioritized next steps</li></ul>
-      <small>Paid at booking. Doesn't include comprehensive analysis or ongoing advice.</small>
-      <a class="btn" href="https://calendly.com/aerdenllc/60min">Book a session</a>
+      <ul><li>One 60-minute meeting by video or phone</li><li>A look at your intake beforehand, so we use the hour well</li><li>Guidance on one or two topics you choose</li><li>A written summary with prioritized next steps</li></ul>
+      <small>Paid in advance, when we schedule your session. Doesn't include comprehensive analysis or ongoing advice.</small>
+      <a class="btn" href="intake.html?service=session">Ask about a session</a>
     </article>
     <article class="svc">
       <h3>Full Financial Plan</h3>
@@ -137,9 +152,20 @@ footer p+p{margin-top:12px}
       <p>For a complete view of your finances and a written roadmap to follow.</p>
       <ul><li>In-depth intake and document review</li><li>Retirement, investing, cash flow and risk management</li><li>Several planning meetings over a set period</li><li>A written plan with prioritized recommendations</li><li>Guidance as you put it into action yourself</li></ul>
       <small>Paid in advance. Delivered within six months, and typically within 90 days.</small>
-      <a class="btn pale" href="contact.html">Get in touch</a>
+      <a class="btn pale" href="intake.html?service=plan">Ask about a plan</a>
     </article>
   </div>
+  <p class="unsure">Not sure which one fits? <a href="intake.html?service=unsure">Tell me what's on your mind</a> and I'll help you work it out.</p>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <div class="top"><h2>How we get started</h2><p>I take on a limited number of one-on-one meetings each month, so every conversation starts with a short form instead of a calendar.</p></div>
+  <ol class="steps">
+    <li><b>Send your intake</b><p>Tell me what you'd like to talk through. It takes about three minutes.</p></li>
+    <li><b>We talk by email</b><p>I read every form myself and reply within 48 hours on business days.</p></li>
+    <li><b>We see if it's a fit</b><p>I'll suggest the service I think suits you, or tell you if I'm not the right person.</p></li>
+    <li><b>We set a time</b><p>If we both want to go ahead, I send a payment link and we schedule your meeting.</p></li>
+  </ol>
 </div></section>
 
 <section class="band terms" id="refunds"><div class="in">
@@ -151,16 +177,6 @@ footer p+p{margin-top:12px}
     <div><dt>Ending a Full Financial Plan early</dt><dd>Any unearned part of the fee is refunded. I may keep a portion for work already performed and administrative costs incurred, at $225 per hour. If I can't deliver within six months, I refund the advance fee.</dd></div>
     <div><dt>How refunds are paid</dt><dd>To your original payment method. Strategy Session refunds are issued within 14 business days.</dd></div>
   </dl>
-</div></section>
-
-<section class="band"><div class="in">
-  <div class="top"><h2>How a Strategy Session works</h2></div>
-  <ol class="steps">
-    <li><b>Pick a time</b><p>Choose a slot and pay when you book.</p></li>
-    <li><b>Tell me about you</b><p>Fill in the intake form. It takes 5 to 10 minutes.</p></li>
-    <li><b>We talk it through</b><p>Sixty minutes on the questions that matter most to you.</p></li>
-    <li><b>Get it in writing</b><p>I send a summary with your key takeaways and next steps.</p></li>
-  </ol>
 </div></section>
 
 <section class="band about" id="about"><div class="in">
@@ -177,13 +193,15 @@ footer p+p{margin-top:12px}
 
 <section class="band"><div class="in">
   <div class="top"><h2>What we can talk about</h2></div>
-  <ul class="topics"><li>Retirement planning</li><li>Portfolio review</li><li>401(k)s and rollovers</li><li>Getting started investing</li><li>Debt payoff and cash flow</li><li>Investing for kids</li><li>Life and money decisions</li><li>Something else on your mind</li></ul>
+  <ul class="topics"><li>Retirement planning</li><li>Portfolio review</li><li>401(k)s and rollovers</li><li>A second opinion on your plan</li><li>Cash flow and debt</li><li>Investing for kids</li><li>Life and money decisions</li><li>Something else on your mind</li></ul>
 </div></section>
 
 <section class="band" id="faq" style="padding-top:0"><div class="in faq">
   <h2>Common questions</h2>
   <div>
     <details open><summary>Do you manage investments?</summary><p>No. You keep full control and carry out your own decisions with the provider you choose. I don't place trades, take custody or monitor accounts.</p></details>
+    <details><summary>Can I book a meeting right away?</summary><p>Not directly. I keep a limited number of one-on-one meetings each month, so I start with your intake form and a few emails. That way we both know what the meeting is for before you pay for anything.</p></details>
+    <details><summary>Does sending the form commit me to anything?</summary><p>No. It's free, and it doesn't make you a client. We only start working together once we've both agreed to.</p></details>
     <details><summary>How are you paid?</summary><p>Only by clients, through flat fees. I don't charge a percentage of your assets, sell products or receive commissions.</p></details>
     <details><summary>Can I move from a Strategy Session to a Full Financial Plan?</summary><p>Yes. The $225 session fee is separate and doesn't count toward the plan fee.</p></details>
     <details><summary>What does the Full Financial Plan cover?</summary><p>An in-depth intake, a review of your documents, analysis across retirement, investing, cash flow and risk management, a written plan with prioritized recommendations, and several planning meetings.</p></details>
@@ -191,12 +209,12 @@ footer p+p{margin-top:12px}
   </div>
 </div></section>
 
-<section class="band end"><div class="in"><h2>Bring me your question.</h2><div class="acts"><a class="btn pale" href="https://calendly.com/aerdenllc/60min">Book a session, $225</a><a href="contact.html">Send a message</a></div></div></section>
+<section class="band end"><div class="in"><h2>Tell me where you are, and what you're wondering about.</h2><div class="acts"><a class="btn pale" href="intake.html">Start your intake</a></div></div></section>
 </main>
 
 <footer><div class="in">
   <div><a class="brand" href="#top" style="color:#fff"><img src="img/mark.png" alt="">Aerden LLC</a>
-    <nav aria-label="Footer"><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and legal disclaimers</a><a href="https://adviserinfo.sec.gov/firm/summary/339595">Form ADV and public record</a></nav></div>
+    <nav aria-label="Footer"><a href="intake.html">Intake form</a><a href="contact.html">General contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and legal disclaimers</a><a href="https://adviserinfo.sec.gov/firm/summary/339595">Form ADV and public record</a></nav></div>
   <div><p>Aerden LLC is a registered investment adviser in the State of North Carolina. Registration does not imply a certain level of skill or training.</p>
     <p>Aerden LLC provides advice-only financial planning services and does not provide discretionary investment management. Investing involves risk, including the possible loss of principal.</p>
     <p>CFP® and CERTIFIED FINANCIAL PLANNER™ are certification marks owned by the Certified Financial Planner Board of Standards, Inc. Mallory Warren is authorized by CFP Board to use the CFP® marks in the U.S.</p>

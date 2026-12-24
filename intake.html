@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intake form | Aerden LLC</title>
+<meta name="claude:search" content="Intake form for Aerden LLC, an advice-only financial planning firm. A visitor says who they are, which service interests them, what they want to discuss and when, then sends it and gets a reply by email. White form beside a dark panel.">
+<meta name="description" content="Tell Mallory Warren, CFP®, what you'd like to talk through. It takes about three minutes, and there's no charge or commitment.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--door:#0b0d0c;--jacket:#3a2f26;--wall:#d9cfc0;--shirt:#dce8f5;--ink:#211c17;--soft:#5d5349;--line:#d8d0c5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,.price{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;font-variation-settings:'opsz' 26}
+h1{font-size:clamp(42px,5.6vw,76px);letter-spacing:-.015em}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.01em}
+h3{font-size:clamp(25px,2.4vw,32px)}
+p{margin:0;max-width:64ch}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid #6f9fd0;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(64px,8vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;transition:background .2s}
+.btn:hover{background:var(--jacket)}
+.btn.pale{background:var(--shirt);color:var(--ink)}.btn.pale:hover{background:#fff}
+
+
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;text-decoration:none;color:#fff}
+.brand img{width:30px;height:auto;filter:brightness(0) invert(1)}
+.page{display:grid;grid-template-columns:minmax(320px,5fr) 8fr}
+aside{background:var(--door);color:#fff}
+.side{position:sticky;top:0;padding:28px clamp(24px,4vw,64px) 56px;display:grid;gap:26px}
+.side h1{font-size:clamp(38px,4vw,58px);margin-top:clamp(24px,7vh,88px)}
+.side p{color:#e4ddd3}
+.side ol{display:grid;gap:14px;border-top:1px solid #4a443d;padding-top:24px;color:#e4ddd3}
+.side b{color:#fff}
+form,.done{padding:clamp(36px,6vw,96px) clamp(20px,6vw,104px);max-width:860px}
+form{display:grid;gap:44px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:22px}
+legend{font:500 clamp(26px,2.4vw,34px)/1.15 "Bodoni Moda",Didot,Georgia,serif;font-variation-settings:'opsz' 26;padding:0;margin-bottom:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.q{display:grid;gap:8px;align-content:start}
+.q>label,.lab{font-weight:600}
+.q small{color:var(--soft);font-size:15px;line-height:1.45}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:50px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;border:1px solid #8d8275;border-radius:0}
+textarea{min-height:140px;resize:vertical}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.picks.one{grid-template-columns:minmax(0,1fr)}
+.pick{display:flex;gap:12px;align-items:center;min-height:50px;padding:10px 14px;border:1px solid var(--line);cursor:pointer;line-height:1.35}
+.pick:hover{border-color:var(--ink)}.pick:has(:checked){background:var(--shirt);border-color:var(--ink)}
+.pick:has(:disabled){opacity:.5;cursor:default}
+input[type=radio],input[type=checkbox]{width:19px;height:19px;flex:none;margin:0;accent-color:var(--ink)}
+.ok{display:flex;gap:12px;align-items:flex-start;font-size:16px}.ok input{margin-top:3px}
+.err{color:#9b1c1c;font-weight:600}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}button:disabled{opacity:.6}
+.trap{position:absolute;left:-9999px}
+.done{display:grid;gap:20px;align-content:start}
+footer{background:#1b1714;color:#cfc6ba;font-size:15px;padding-block:48px}
+footer .in{display:grid;grid-template-columns:1fr 1.8fr;gap:32px 64px}
+footer nav{display:flex;flex-direction:column;align-items:flex-start;margin-top:14px;color:#fff}
+footer nav a{padding-block:10px;text-decoration:none}footer p+p{margin-top:12px}
+@media(max-width:860px){.page,footer .in{grid-template-columns:minmax(0,1fr)}.side{position:static;padding-bottom:40px}.side h1{margin-top:12px}}
+@media(max-width:560px){.row,.picks{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside><div class="side">
+  <a class="brand" href="index.html"><img src="img/mark.png" alt="">Aerden LLC</a>
+  <h1>Tell me what's on your mind.</h1>
+  <p>It takes about three minutes. There's no charge, and sending it doesn't commit you to anything.</p>
+  <ol><li><b>I read it myself.</b> You'll hear from me by email within 48 hours on business days.</li><li><b>We work out the fit.</b> We'll talk about which service makes sense, if any.</li><li><b>Then we set a time.</b> You only pay once we've agreed to work together.</li></ol>
+</div></aside>
+<main>
+<form id="intake" action="https://formspree.io/f/mbdanjee" method="POST">
+  <fieldset><legend>About you</legend>
+    <div class="row">
+      <div class="q"><label for="fullName">Full name</label><input type="text" id="fullName" name="fullName" autocomplete="name" required></div>
+      <div class="q"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+    </div>
+    <div class="row">
+      <div class="q"><label for="state">State of residence</label><select id="state" name="state" required><option value="">Choose one</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Outside the U.S.</option></select></div>
+      <div class="q"><label for="age">Age range</label><select id="age" name="age" required><option value="">Choose one</option><option>Under 30</option><option>30 to 39</option><option>40 to 49</option><option>50 to 59</option><option>60 or over</option></select></div>
+    </div>
+  </fieldset>
+  <fieldset><legend>What you'd like to talk about</legend>
+    <div class="q" role="group" aria-labelledby="l1"><span class="lab" id="l1">Which best describes you?</span><div class="picks one"><label class="pick"><input type="radio" name="situation" id="situation0" value="I have a solid base and want to know what I'm missing" required><span>I have a solid base and want to know what I'm missing</span></label><label class="pick"><input type="radio" name="situation" id="situation1" value="I have a specific question or want a second opinion" required><span>I have a specific question or want a second opinion</span></label><label class="pick"><input type="radio" name="situation" id="situation2" value="A big change or decision is coming up" required><span>A big change or decision is coming up</span></label><label class="pick"><input type="radio" name="situation" id="situation3" value="I'm still building the basics" required><span>I'm still building the basics</span></label></div></div>
+    <div class="q" role="group" aria-labelledby="l2"><span class="lab" id="l2">What would you like help with?</span><small id="topicNote">Choose up to three.</small><div class="picks" id="topics"><label class="pick"><input type="checkbox" name="topics" id="topics0" value="Retirement planning"><span>Retirement planning</span></label><label class="pick"><input type="checkbox" name="topics" id="topics1" value="Investments and portfolio review"><span>Investments and portfolio review</span></label><label class="pick"><input type="checkbox" name="topics" id="topics2" value="401(k)s, IRAs and rollovers"><span>401(k)s, IRAs and rollovers</span></label><label class="pick"><input type="checkbox" name="topics" id="topics3" value="Tax-aware planning"><span>Tax-aware planning</span></label><label class="pick"><input type="checkbox" name="topics" id="topics4" value="Equity compensation"><span>Equity compensation</span></label><label class="pick"><input type="checkbox" name="topics" id="topics5" value="Cash flow and debt"><span>Cash flow and debt</span></label><label class="pick"><input type="checkbox" name="topics" id="topics6" value="Saving for kids"><span>Saving for kids</span></label><label class="pick"><input type="checkbox" name="topics" id="topics7" value="A major life change"><span>A major life change</span></label><label class="pick"><input type="checkbox" name="topics" id="topics8" value="Something else"><span>Something else</span></label></div></div>
+    <div class="q"><label for="discuss">What's going on, and what would you most like to walk away with?</label><small>A few sentences is plenty. Please leave out account numbers, Social Security numbers and passwords.</small><textarea id="discuss" name="discuss" required></textarea></div>
+    <div class="q"><label for="inPlace">What do you already have in place?</label><small>Optional. For example, a 401(k), an emergency fund, a brokerage account or a will.</small><input type="text" id="inPlace" name="inPlace"></div>
+  </fieldset>
+  <fieldset><legend>Finding the right fit</legend>
+    <div class="q" role="group" aria-labelledby="l3"><span class="lab" id="l3">Which service are you interested in?</span><div class="picks one"><label class="pick"><input type="radio" name="service" id="session" value="Strategy Session, $225" required><span>Strategy Session, $225</span></label><label class="pick"><input type="radio" name="service" id="plan" value="Full Financial Plan, $2,500" required><span>Full Financial Plan, $2,500</span></label><label class="pick"><input type="radio" name="service" id="unsure" value="I'm not sure yet" required><span>I'm not sure yet</span></label></div></div>
+    <div class="row">
+      <div class="q"><label for="assets">Savings and investments</label><small>Optional. Leave out your home.</small><select id="assets" name="assets"><option value="">Choose one</option><option>Under $50k</option><option>$50k to $250k</option><option>$250k to $750k</option><option>$750k to $2M</option><option>Over $2M</option><option>Prefer not to say</option></select></div>
+      <div class="q"><label for="timing">When would you like to meet?</label><small>I'll do my best to match it.</small><select id="timing" name="timing" required><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In one to three months</option><option>I'm flexible</option></select></div>
+    </div>
+  </fieldset>
+  <label class="trap" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+  <label class="ok"><input type="checkbox" id="agree" name="agree" value="yes" required><span>I've read the <a href="privacy.html" target="_blank">privacy policy</a> and <a href="terms.html" target="_blank">terms and disclaimers</a>. I understand that sending this form doesn't make me a client of Aerden LLC and isn't a request for immediate advice.</span></label>
+  <p class="err" id="err" role="alert" hidden></p>
+  <button class="btn" id="send">Send my intake</button>
+</form>
+<section class="done" id="done" tabindex="-1" hidden><h2>Thank you. I have your intake.</h2><p>I'll read it and email you within 48 hours on business days. If you don't see a reply, please check your spam folder.</p><p><a href="index.html">Back to the home page</a></p></section>
+</main>
+</div>
+<footer><div class="in">
+  <div><a class="brand" href="index.html" style="color:#fff"><img src="img/mark.png" alt="">Aerden LLC</a>
+    <nav aria-label="Footer"><a href="intake.html">Intake form</a><a href="contact.html">General contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and legal disclaimers</a><a href="https://adviserinfo.sec.gov/firm/summary/339595">Form ADV and public record</a></nav></div>
+  <div><p>Aerden LLC is a registered investment adviser in the State of North Carolina. Registration does not imply a certain level of skill or training.</p>
+    <p>Aerden LLC provides advice-only financial planning services and does not provide discretionary investment management. Investing involves risk, including the possible loss of principal.</p>
+    <p>CFP® and CERTIFIED FINANCIAL PLANNER™ are certification marks owned by the Certified Financial Planner Board of Standards, Inc. Mallory Warren is authorized by CFP Board to use the CFP® marks in the U.S.</p>
+    <p>© 2026 Aerden LLC. All rights reserved.</p></div>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),form=$('intake'),boxes=[...document.querySelectorAll('#topics input')];
+const want=new URLSearchParams(location.search).get('service');
+if(['session','plan','unsure'].includes(want))$(want).checked=true;
+const show=t=>{$('err').textContent=t;$('err').hidden=!t};
+const cap=()=>{const full=boxes.filter(b=>b.checked).length>2;boxes.forEach(b=>b.disabled=full&&!b.checked)};
+$('topics').addEventListener('change',()=>{cap();show('')});cap();
+form.addEventListener('submit',async e=>{
+  e.preventDefault();show('');
+  const d=new FormData(form),topics=d.getAll('topics');
+  if(!topics.length){show('Please choose at least one topic you would like help with.');boxes[0].focus();return}
+  const data=Object.fromEntries(d);data.topics=topics.join(', ');data._subject='New intake: '+data.fullName;
+  $('send').disabled=true;$('send').textContent='Sending…';
+  try{
+    const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    if(!r.ok)throw 0;
+    form.hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'start'});
+  }catch{
+    show("Your form didn't send. Your answers are still here, so please try again, or email mallory.aerdenllc@outlook.com.");
+  }
+  $('send').disabled=false;$('send').textContent='Send my intake';
+});
+}
+</script>
+</body>
+</html>
